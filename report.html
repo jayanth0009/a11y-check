@@ -1,0 +1,78 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<title>Accessibility report</title>
+<style>
+:root { --ink:#101828; --muted:#667085; --line:#e4e7ec; --good:#067647; --warn:#b54708; --bad:#b42318; --blue:#175cd3; }
+* { box-sizing:border-box; }
+body { margin:0; padding:40px 44px 56px; max-width:1120px; color:var(--ink); background:#fff;
+       font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+h1 { font-size:26px; margin:0 0 4px; letter-spacing:-0.01em; }
+h2 { font-size:17px; margin:34px 0 10px; letter-spacing:-0.01em; }
+.sub { color:var(--muted); font-size:13px; margin-bottom:24px; }
+.sub code { background:#f2f4f7; padding:1px 5px; border-radius:4px; }
+.cards { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+.card { border:1px solid var(--line); border-radius:10px; padding:12px 18px; min-width:150px; }
+.card .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.card .value { font-size:26px; font-weight:650; }
+.errors .value { color:var(--bad); } .warnings .value { color:var(--warn); }
+.clean .value { color:var(--good); }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+td.num,th.num { text-align:right; font-variant-numeric:tabular-nums; }
+.mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; }
+.pill { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; text-transform:uppercase; letter-spacing:.04em; }
+.pill.error { background:#fef3f2; color:var(--bad); }
+.pill.warning { background:#fffaeb; color:var(--warn); }
+.rule { border-top:1px solid var(--line); padding:14px 0 4px; }
+.rule h3 { font-size:15px; margin:0 0 2px; }
+.rule .meta { color:var(--muted); font-size:12.5px; margin-bottom:8px; }
+.rule .fix { font-size:13.5px; color:var(--ink); margin:8px 0 4px; }
+.finding { display:grid; grid-template-columns:210px 1fr; gap:12px; padding:6px 0; font-size:13.5px; }
+.finding .where { color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; }
+pre { margin:6px 0 0; padding:8px 10px; background:#f9fafb; border:1px solid var(--line); border-radius:6px;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; overflow-x:auto; }
+footer { margin-top:34px; color:var(--muted); font-size:12px; }
+</style></head><body>
+<h1>Accessibility report</h1>
+<div class='sub'>2 page(s) scanned &middot; 9 rules &middot; 9 rule(s) triggered &middot; generated 2026-12-25 21:59</div>
+<div class='cards'>
+<div class='card errors'><div class='label'>Errors</div><div class='value'>5</div></div>
+<div class='card warnings'><div class='label'>Warnings</div><div class='value'>5</div></div>
+<div class='card'><div class='label'>Pages</div><div class='value'>2</div></div>
+<div class='card clean'><div class='label'>Rules with no findings</div><div class='value'>0</div></div>
+</div>
+<h2>Pages</h2><table><thead><tr><th>file</th><th class='num'>errors</th><th class='num'>warnings</th></tr></thead><tbody>
+<tr><td class='mono'>examples/bad.html</td><td class='num'>5</td><td class='num'>5</td></tr>
+<tr><td class='mono'>examples/good.html</td><td class='num'>0</td><td class='num'>0</td></tr>
+</tbody></table>
+<h2>Findings</h2>
+<div class='rule'><h3>Image without an alt attribute <span class='pill error'>error</span></h3><div class='meta'>img-alt &middot; WCAG 1.1.1 &middot; 1 finding(s)</div>
+<div class='finding'><div class='where'>examples/bad.html:9</div><div>&lt;img src=&quot;hero.jpg&quot;&gt; has no alt attribute<pre>&lt;img src=&quot;hero.jpg&quot; class=&quot;hero-image&quot;&gt;</pre></div></div>
+<div class='fix'><b>How to fix:</b> Add alt text that says what the image means, or alt=&quot;&quot; if it is decorative.</div></div>
+<div class='rule'><h3>Page language is not declared <span class='pill error'>error</span></h3><div class='meta'>html-lang &middot; WCAG 3.1.1 &middot; 1 finding(s)</div>
+<div class='finding'><div class='where'>examples/bad.html:1</div><div>&lt;html&gt; has no lang attribute<pre>&lt;html&gt;</pre></div></div>
+<div class='fix'><b>How to fix:</b> Add lang to the html element, for example &lt;html lang=&quot;en&quot;&gt;.</div></div>
+<div class='rule'><h3>Page has no title <span class='pill error'>error</span></h3><div class='meta'>page-title &middot; WCAG 2.4.2 &middot; 1 finding(s)</div>
+<div class='finding'><div class='where'>examples/bad.html:1</div><div>no &lt;title&gt; element<pre>&lt;html&gt;</pre></div></div>
+<div class='fix'><b>How to fix:</b> Add a &lt;title&gt; inside &lt;head&gt; that describes this page, not the whole site.</div></div>
+<div class='rule'><h3>Form control has no label <span class='pill error'>error</span></h3><div class='meta'>form-label &middot; WCAG 1.3.1, 3.3.2 &middot; 1 finding(s)</div>
+<div class='finding'><div class='where'>examples/bad.html:17</div><div>&lt;input name=&quot;email&quot;&gt; has no label<pre>&lt;input type=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;you@example.com&quot;&gt;</pre></div></div>
+<div class='fix'><b>How to fix:</b> Wrap the control in a &lt;label&gt;, point a label&#x27;s for at its id, or add aria-label.</div></div>
+<div class='rule'><h3>Button has no accessible name <span class='pill error'>error</span></h3><div class='meta'>button-name &middot; WCAG 4.1.2 &middot; 1 finding(s)</div>
+<div class='finding'><div class='where'>examples/bad.html:19</div><div>&lt;button&gt; has no text or aria-label<pre>&lt;button type=&quot;submit&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M1 8h14&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</pre></div></div>
+<div class='fix'><b>How to fix:</b> Put text inside the button, or add aria-label if it only contains an icon.</div></div>
+<div class='rule'><h3>Heading levels skip <span class='pill warning'>warning</span></h3><div class='meta'>heading-skip &middot; WCAG 1.3.1 &middot; 1 finding(s)</div>
+<div class='finding'><div class='where'>examples/bad.html:15</div><div>h3 follows h1<pre>&lt;h3&gt;Get the notes by email&lt;/h3&gt;</pre></div></div>
+<div class='fix'><b>How to fix:</b> Keep heading levels in order; do not jump from h2 to h4.</div></div>
+<div class='rule'><h3>Link text does not describe its destination <span class='pill warning'>warning</span></h3><div class='meta'>link-text &middot; WCAG 2.4.4 &middot; 2 finding(s)</div>
+<div class='finding'><div class='where'>examples/bad.html:11</div><div>link text &quot;click here&quot; does not say where it goes<pre>&lt;a href=&quot;/pricing&quot;&gt;Click here&lt;/a&gt; to see the plans.</pre></div></div>
+<div class='finding'><div class='where'>examples/bad.html:26</div><div>link text &quot;read more&quot; does not say where it goes<pre>&lt;a href=&quot;/archive/12&quot;&gt;Read more&lt;/a&gt;</pre></div></div>
+<div class='fix'><b>How to fix:</b> Name the destination in the link text instead of using click here or read more.</div></div>
+<div class='rule'><h3>id used more than once <span class='pill warning'>warning</span></h3><div class='meta'>duplicate-id &middot; WCAG 4.1.1 &middot; 1 finding(s)</div>
+<div class='finding'><div class='where'>examples/bad.html:14</div><div>id &quot;main&quot; is used 2 times<pre>&lt;div id=&quot;main&quot; class=&quot;signup&quot;&gt;</pre></div></div>
+<div class='fix'><b>How to fix:</b> Give each id a unique value; labels and aria references point at exactly one element.</div></div>
+<div class='rule'><h3>Positive tabindex changes the tab order <span class='pill warning'>warning</span></h3><div class='meta'>positive-tabindex &middot; WCAG 2.4.3 &middot; 1 finding(s)</div>
+<div class='finding'><div class='where'>examples/bad.html:23</div><div>tabindex=&quot;2&quot; on &lt;div&gt;<pre>&lt;div class=&quot;archive&quot; tabindex=&quot;2&quot;&gt;</pre></div></div>
+<div class='fix'><b>How to fix:</b> Use tabindex=&quot;0&quot; or fix the DOM order instead of a positive number.</div></div>
+<footer>Static checks only. This reads the HTML source: it does not run JavaScript, compute rendered colours or contrast, or prove WCAG conformance. Rules that fire on healthy pages get switched off, so the set is deliberately small.</footer>
+</body></html>
